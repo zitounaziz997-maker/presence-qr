@@ -92,7 +92,7 @@ class _SyntheseIAPageState extends State<SyntheseIAPage> {
     try {
       final stats = await _stats();
       final model = FirebaseAI.googleAI().generativeModel(
-        model: 'gemini-3.8-flash',
+        model: 'gemini-3.5-flash-lite',
         generationConfig: GenerationConfig(
           responseMimeType: 'application/json',
         ),
