@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'stats.dart';
+import 'justif.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -203,6 +204,15 @@ class _StudentHomeState extends State<StudentHome> {
                 ),
                 icon: const Icon(Icons.history),
                 label: const Text('Mon historique'),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const JustifierPage()),
+                ),
+                icon: const Icon(Icons.attach_file),
+                label: const Text('Justifier une absence'),
               ),
               if (_msg != null) ...[
                 const SizedBox(height: 16),

@@ -40,6 +40,7 @@ dependencies:
   firebase_ai: any
   firebase_app_check: any
   mobile_scanner: any
+  image_picker: any
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8

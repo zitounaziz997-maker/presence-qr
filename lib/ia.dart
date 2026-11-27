@@ -92,7 +92,7 @@ class _SyntheseIAPageState extends State<SyntheseIAPage> {
     try {
       final stats = await _stats();
       final model = FirebaseAI.googleAI().generativeModel(
-        model: 'gemini-3.7-flash',
+        model: 'gemini-3.8-flash',
         generationConfig: GenerationConfig(
           responseMimeType: 'application/json',
         ),
@@ -110,7 +110,7 @@ Utilise uniquement les codes fournis. Tu ne prends aucune décision sur un étud
 ''';
       final rep = await model
           .generateContent([Content.text(prompt)])
-          .timeout(const Duration(seconds: 40));
+          .timeout(const Duration(seconds: 120));
       final data = jsonDecode(rep.text ?? '');
       _verifier(data);
       if (mounted) setState(() => _bilan = data as Map<String, dynamic>);

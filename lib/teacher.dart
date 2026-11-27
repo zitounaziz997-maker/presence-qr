@@ -4,6 +4,7 @@ import 'package:geolocator/geolocator.dart';
 import 'seance.dart';
 import 'stats.dart';
 import 'ia.dart';
+import 'justif_prof.dart';
 
 class TeacherHome extends StatelessWidget {
   final String uid;
@@ -241,6 +242,17 @@ class TeacherHome extends StatelessWidget {
                   onPressed: () => _addMatiere(context),
                   icon: const Icon(Icons.add),
                   label: const Text('Ajouter une matière'),
+                ),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const JustifProfPage()),
+                  ),
+                  icon: const Icon(Icons.attach_file),
+                  label: const Text('Justifications reçues'),
                 ),
               ),
               const SizedBox(height: 12),
