@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'export_csv.dart';
 
 class SeancePage extends StatefulWidget {
   final String seanceId;
@@ -227,6 +228,13 @@ class _SeancePageState extends State<SeancePage> {
                   onPressed: _ajoutManuel,
                   icon: const Icon(Icons.person_add),
                   label: const Text('Ajouter un étudiant'),
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  onPressed: () => exportSeanceCsv(
+                      context, widget.seanceId, widget.titre),
+                  icon: const Icon(Icons.download),
+                  label: const Text('Exporter CSV'),
                 ),
                 const SizedBox(height: 12),
                 ElevatedButton.icon(
